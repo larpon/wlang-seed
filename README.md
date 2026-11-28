@@ -11,6 +11,7 @@ Currently there's a seed file for each OS and architecture:
 |---|---|
 | `wlang_linux_amd64.c` | Linux, x86-64 |
 | `wlang_linux_arm32.c` | Linux, 32-bit ARM (e.g. Raspberry Pi OS / Raspbian) |
+| `wlang_macos_amd64.c` | macOS, x86-64 |
 | `wlang_windows_amd64.c` | Windows, x86-64 (MinGW-w64, UCRT) |
 
 ## Bootstrapping
@@ -29,6 +30,14 @@ Compiling from a seed needs a working C compiler and `libffi`:
 
 ```bash
 cc -std=gnu11 -w wlang_linux_amd64.c -o w0 -lffi -ldl
+```
+
+### macOS
+
+`libffi` comes with (older?) macOS:
+
+```bash
+make CC=cc CFLAGS="-I$(xcrun --show-sdk-path)/usr/include/ffi"
 ```
 
 ### Windows
