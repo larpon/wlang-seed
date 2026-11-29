@@ -12,6 +12,7 @@ Currently there's a seed file for each OS and architecture:
 | `wlang_linux_amd64.c` | Linux, x86-64 |
 | `wlang_linux_arm32.c` | Linux, 32-bit ARM (e.g. Raspberry Pi OS / Raspbian) |
 | `wlang_macos_amd64.c` | macOS, x86-64 |
+| `wlang_macos_arm64.c` | macOS, arm64 (Apple Silicon) |
 | `wlang_windows_amd64.c` | Windows, x86-64 (MinGW-w64, UCRT) |
 
 ## Bootstrapping
@@ -34,7 +35,9 @@ cc -std=gnu11 -w wlang_linux_amd64.c -o w0 -lffi -ldl
 
 ### macOS
 
-`libffi` comes with (older?) macOS:
+On Apple Silicon `make` works if you have the Xcode command line tools installed.
+
+Intel era macOS ships with `libffi` so you might need:
 
 ```bash
 make CC=cc CFLAGS="-I$(xcrun --show-sdk-path)/usr/include/ffi"
@@ -42,7 +45,7 @@ make CC=cc CFLAGS="-I$(xcrun --show-sdk-path)/usr/include/ffi"
 
 ### Windows
 
-`wlang`'s own `make.bat` should already do this.
+`wlang`'s own `make.bat` should work.
 
 To do it manually: clone this repository to `seed\` in `wlang` project root and run:
 
